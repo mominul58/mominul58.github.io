@@ -568,3 +568,32 @@ h2{font-size:26px;}
 @media (min-width:861px){
   .page{background:var(--panel);}
 }
+
+/* ==================================================================
+   WIDER PAGE, SKILL ICONS, UPDATES ON PHONES (Dec 2026)
+   ================================================================== */
+@media (min-width:861px){
+  .page{max-width:1180px;}
+  .side{padding-left:64px; padding-right:64px;}
+  .content{padding-left:64px; padding-right:64px;}
+}
+
+/* Skill chips with a small line icon in the row's colour */
+.skills .chip{display:inline-flex; align-items:center; gap:6px; padding:3px 10px 3px 8px;}
+.chip-ico{width:15px; height:15px; flex:none; fill:none; stroke:var(--g,var(--teal)); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round;}
+
+/* Updates: quote bar in warm gold on a soft tint */
+.post-quote{border-left-color:var(--c-gold); background:color-mix(in srgb, var(--c-gold) 7%, transparent); padding:12px 14px 12px 16px; border-radius:0 6px 6px 0;}
+.post-date{color:var(--c-river);}
+
+/* Updates on phones and small tablets: image on top, text full width */
+@media (max-width:860px){
+  .post-grid{grid-template-columns:1fr; gap:16px;}
+  .post-figure{max-width:none;}
+  .post-figure img{max-height:70vh; object-fit:contain; background:#fff;}
+  .post-title{font-size:20px;}
+  .post-quote{font-size:16.5px;}
+  .post .actions{display:flex; flex-direction:column; align-items:stretch;}
+  .post .actions .btn{justify-content:center; text-align:center; white-space:normal;}
+}
+.chip-logo{width:16px; height:16px; flex:none; object-fit:contain; border-radius:3px;}
