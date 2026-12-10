@@ -359,3 +359,57 @@ footer{justify-content:center; text-align:center; gap:4px 18px; margin-top:56px;
   .highlight + .highlight{border-left:0; border-top:1px solid var(--line);}
   .entry{grid-template-columns:1fr; gap:2px;}
 }
+
+/* ==================================================================
+   CALIBRI, JUSTIFIED TEXT AND MOVING BACKGROUND (Dec 2026)
+   Calibri where installed (Windows, macOS with Office); Carlito, its
+   metric-compatible open twin from Google Fonts, everywhere else.
+   ================================================================== */
+:root{
+  --font:Calibri, Carlito, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --serif:Calibri, Carlito, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+body{font-size:17px; line-height:1.68;}
+h1, h2, h3, .page-title, .who h1, .fact b, .soft h3, .pt, .e-body b.t, .highlight h3{font-weight:700;}
+.page-title{letter-spacing:-.005em;}
+h2{font-size:26px;}
+
+/* Justified paragraphs */
+.just, .lede, .e-body p, .e-body li, .goal li, .soft p, .contact p, .review-list li{
+  text-align:justify; text-justify:inter-word; hyphens:auto; -webkit-hyphens:auto;
+}
+
+/* Moving background behind the page */
+.bg-net{position:fixed; inset:0; z-index:0; pointer-events:none; display:block;}
+.page{position:relative; z-index:1;}
+@media (min-width:861px){
+  body{
+    background:
+      radial-gradient(ellipse 70% 55% at 10% 0%, color-mix(in srgb, var(--teal) 10%, transparent), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 95% 100%, color-mix(in srgb, var(--amber) 12%, transparent), transparent 70%),
+      var(--outer-a);
+    background-attachment:fixed;
+  }
+  body::before{position:relative; z-index:2;}
+  .page{
+    margin:40px auto 56px; background:var(--panel); border-radius:3px;
+    box-shadow:0 0 0 1px var(--line), 0 40px 90px -50px rgba(18,32,58,.45);
+  }
+  .side{padding-top:52px;}
+}
+:root[data-theme="dark"] .page{box-shadow:0 0 0 1px var(--line), 0 40px 90px -40px rgba(0,0,0,.8);}
+@media (max-width:860px){
+  .bg-net{opacity:.55;}
+  .page{background:transparent;}
+  .content{background:color-mix(in srgb, var(--panel) 90%, transparent);}
+}
+
+/* Seamless page: same white as the background, no sheet edge or top bar */
+@media (min-width:861px){
+  body{background:var(--panel);}
+  body::before{display:none;}
+  .page{margin:0 auto; border-radius:0; box-shadow:none;
+    background:linear-gradient(90deg, transparent, var(--panel) 48px, var(--panel) calc(100% - 48px), transparent);}
+  :root[data-theme="dark"] .page{box-shadow:none;}
+  .side{padding-top:60px;}
+}
