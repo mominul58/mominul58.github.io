@@ -596,3 +596,7 @@ h2{font-size:26px;}
 /* Dec 2026: page back to its earlier width; body text 1px smaller */
 body{font-size:16px;}
 @media (max-width:860px){ body{font-size:15.5px;} }
+
+/* Dec 2026: single line spacing for body text */
+body{line-height:1.2;}
+p, li, dd, .e-body, .post-body{line-height:1.2;}
