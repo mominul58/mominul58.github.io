@@ -601,3 +601,4 @@ body{font-size:16px;}
 body{line-height:1.2;}
 p, li, dd, .e-body, .post-body{line-height:1.2;}
 .proj li, .cols3 li, .review-list li, .pa, .ref span, .highlight h3{line-height:1.2;}
+.proj li, .cols3 li, .review-list li{text-align:justify; hyphens:auto; line-height:1.2 !important;}
