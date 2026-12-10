@@ -403,3 +403,13 @@ h2{font-size:26px;}
   .page{background:transparent;}
   .content{background:color-mix(in srgb, var(--panel) 90%, transparent);}
 }
+
+/* Seamless page: same white as the background, no sheet edge or top bar */
+@media (min-width:861px){
+  body{background:var(--panel);}
+  body::before{display:none;}
+  .page{margin:0 auto; border-radius:0; box-shadow:none;
+    background:linear-gradient(90deg, transparent, var(--panel) 48px, var(--panel) calc(100% - 48px), transparent);}
+  :root[data-theme="dark"] .page{box-shadow:none;}
+  .side{padding-top:60px;}
+}
