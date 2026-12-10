@@ -36,12 +36,11 @@
     [/civil/i, 'road'], [/office/i, 'doc']
   ];
   var SITE = [
-    [/arcgis pro/i, 'pro.arcgis.com'], [/arcmap/i, 'desktop.arcgis.com'], [/qgis/i, 'qgis.org'],
-    [/earth engine/i, 'earthengine.google.com'], [/swat/i, 'swat.tamu.edu'], [/mike/i, 'mikepoweredbydhi.com'],
-    [/hec-ras/i, 'hec.usace.army.mil'], [/delft3d/i, 'oss.deltares.nl'], [/hydroas/i, 'hydroas.de'],
-    [/modis/i, 'modis.gsfc.nasa.gov'], [/smap/i, 'smap.jpl.nasa.gov'], [/era5/i, 'ecmwf.int'], [/chirps/i, 'chc.ucsb.edu'],
+    [/arcgis|arcmap/i, 'arcgis.com'], [/qgis/i, 'qgis.org'], [/earth engine/i, 'earthengine.google.com'],
+    [/swat/i, 'swat.tamu.edu'], [/mike/i, 'dhigroup.com'], [/delft3d/i, 'deltares.nl'],
+    [/modis|smap/i, 'nasa.gov'], [/era5/i, 'ecmwf.int'], [/chirps/i, 'chc.ucsb.edu'],
     [/^r$/i, 'r-project.org'], [/python/i, 'python.org'], [/shap/i, 'shap.readthedocs.io'],
-    [/illustrator/i, 'illustrator.adobe.com'], [/photoshop/i, 'photoshop.adobe.com'], [/civil 3d/i, 'autodesk.com'],
+    [/illustrator/i, 'adobe.com'], [/photoshop/i, 'photoshop.adobe.com'], [/civil 3d/i, 'autodesk.com'],
     [/office/i, 'microsoft365.com']
   ];
   function site(name) {
@@ -62,7 +61,10 @@
       var img = new Image();
       img.className = 'chip-logo'; img.alt = ''; img.width = 16; img.height = 16; img.decoding = 'async';
       img.referrerPolicy = 'no-referrer';
-      img.onerror = function () { img.insertAdjacentHTML('afterend', svg); img.remove(); };
+      function fallback() { if (img.parentNode) { img.insertAdjacentHTML('afterend', svg); img.remove(); } }
+      img.onerror = fallback;
+      // The favicon service answers unknown sites with a 16px grey globe: swap that for the drawing.
+      img.onload = function () { if (img.naturalWidth <= 16 && dom !== 'ecmwf.int') fallback(); };
       img.src = 'https://www.google.com/s2/favicons?sz=64&domain=' + dom;
       c.insertBefore(img, c.firstChild);
     });
