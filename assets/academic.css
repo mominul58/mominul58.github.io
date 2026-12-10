@@ -275,10 +275,11 @@ footer{font-size:12.5px;}
   .avail i{background:var(--amber);}
   .side-foot{grid-column:2; grid-row:5; margin-top:16px;}
   .side-foot .ico-row{justify-content:flex-start; gap:8px;}
-  .ico, .theme-btn{width:30px; height:30px; border-radius:50%; background:transparent; border:1px solid var(--line); color:var(--ink-2);}
-  .ico svg{width:14px; height:14px; filter:grayscale(1); opacity:.7; transition:filter .25s, opacity .25s;}
-  .ico:hover{opacity:1; border-color:var(--ink-3);}
-  .ico:hover svg{filter:none; opacity:1;}
+  .ico, .theme-btn{width:32px; height:32px; border-radius:50%; border:1px solid var(--line); color:var(--ink-2);}
+  .ico{background:#fff; transition:border-color .2s, box-shadow .2s;}
+  .theme-btn{background:transparent;}
+  .ico svg{width:16px; height:16px;}
+  .ico:hover{opacity:1; border-color:var(--ink-3); box-shadow:0 2px 8px -3px rgba(0,0,0,.25);}
   .theme-btn:hover{background:var(--surface); border-color:var(--ink-3);}
   .scale{display:none;}
 
