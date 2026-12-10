@@ -570,7 +570,7 @@ body.viewer-open{overflow:hidden;}
           <time class="post-date" datetime="2026-03-17">17 March 2026</time>
           <h3 class="post-title">Undergraduate research published in <i>Earth Systems and Environment</i></h3>
           <div class="post-grid">
-            <a class="post-figure" href="https://doi.org/10.1007/s41748-026-01089-4" target="_blank" rel="noopener">
+            <a class="post-figure" href="assets/updates/2026-03-17-earthquake-risk-paper.jpg" data-zoom aria-label="Enlarge the first page of the article">
               <img src="assets/updates/2026-03-17-earthquake-risk-paper.jpg" alt="First page of the article What Shapes Earthquake Risk in Bangladesh? in Earth Systems and Environment" loading="lazy" width="526" height="699">
             </a>
             <div class="post-body">
@@ -586,6 +586,10 @@ body.viewer-open{overflow:hidden;}
             </div>
           </div>
         </article>
+        <div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Enlarged image" hidden>
+          <button type="button" class="zoom-close" aria-label="Close">Close ✕</button>
+          <img alt="">
+        </div>
         <p class="facebook-profile-link"><a href="https://www.facebook.com/mmi006" target="_blank" rel="noopener">More updates on my Facebook profile ↗</a></p>
       </section><footer>
           <span>© <span id="year"></span> Md. Mominul Islam, Sylhet, Bangladesh</span>
@@ -927,6 +931,25 @@ document.getElementById('year').textContent = new Date().getFullYear();
 })();
 </script>
 
+<script>
+/* Tap an update image to see it full size. */
+(function(){
+  var box = document.getElementById('zoom'); if (!box) return;
+  var img = box.querySelector('img'), close = box.querySelector('.zoom-close'), last = null;
+  function shut(){ box.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
+  document.querySelectorAll('[data-zoom]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault(); last = a;
+      var pic = a.querySelector('img');
+      img.src = a.getAttribute('href'); img.alt = pic ? pic.alt : '';
+      box.hidden = false; document.body.style.overflow = 'hidden'; close.focus();
+    });
+  });
+  close.addEventListener('click', shut);
+  box.addEventListener('click', function(e){ if (e.target === box) shut(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !box.hidden) shut(); });
+})();
+</script>
 </body>
 </html>
 
