@@ -563,3 +563,8 @@ h2{font-size:26px;}
 .zoom-close{position:fixed; top:12px; right:14px; min-height:42px; padding:0 16px; border:0; border-radius:99px; cursor:pointer;
   font:700 14px var(--font); color:#16263f; background:#fff;}
 @media (max-width:700px){ .post-figure{max-width:none;} }
+
+/* Plain page edge: solid white page on the mist, no fade */
+@media (min-width:861px){
+  .page{background:var(--panel);}
+}
