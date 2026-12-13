@@ -602,3 +602,35 @@ body{line-height:1.2;}
 p, li, dd, .e-body, .post-body{line-height:1.2;}
 .proj li, .cols3 li, .review-list li, .pa, .ref span, .highlight h3{line-height:1.2;}
 .proj li, .cols3 li, .review-list li{text-align:justify; hyphens:auto; line-height:1.2 !important;}
+
+/* ==================================================================
+   PHONES: MOVING BACKGROUND IN PLACE OF THE BLUE HERO (Dec 2026)
+   The profile header and top bar sit on the page colour (white in
+   light mode, near-black in dark mode) with the same moving network
+   as on desktop showing through.
+   ================================================================== */
+@media (max-width:860px){
+  body{background:var(--panel);}
+  .bg-net{opacity:1;}
+
+  /* Top bar */
+  .mbar{background:color-mix(in srgb, var(--panel) 88%, transparent); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line); color:var(--ink);}
+  .mbar .brand{color:var(--ink);}
+  .mbar .brand img{border-color:var(--line);}
+  .mbar .brand em{color:var(--amber);}
+  .mbar .menu-btn, .mbar .theme-btn{color:var(--ink); background:transparent; border:1px solid var(--line);}
+  .mbar-prog{background:var(--amber);}
+
+  /* Profile header */
+  .side{background:transparent; color:var(--ink);}
+  .side::after{display:none;}
+  .avatar .frame{border-color:var(--panel); box-shadow:0 0 0 1px var(--line), 0 10px 26px -12px rgba(18,32,58,.45);}
+  .who h1{color:var(--ink);}
+  .who-role{color:var(--ink-2);}
+  .who-loc{color:var(--ink-3);}
+  .avail{color:var(--amber); background:color-mix(in srgb, var(--amber) 8%, var(--panel)); border-color:color-mix(in srgb, var(--amber) 50%, transparent);}
+  .avail i{background:var(--amber);}
+  .side .ico{border:1px solid var(--line); box-shadow:0 4px 12px -6px rgba(18,32,58,.35);}
+  .content{box-shadow:0 0 0 1px var(--line-2), 0 -10px 28px -20px rgba(18,32,58,.35);}
+}
